@@ -54,7 +54,7 @@ const DEF=()=>({rate:1.15,start:'2026-12-10',end:'2026-12-14',names:['Ana','Luis
 let S=(()=>{try{const j=localStorage.getItem(K);if(j)return Object.assign(DEF(),JSON.parse(j))}catch(e){}return DEF()})();
 function save(){S.upd=Date.now();storeLocal();clearTimeout(timer);timer=setTimeout(sync,700)}
 const CK='gl-cfg';
-let C=Object.assign({repo:'78susc/78susc.github.io',path:'gastos-londres/datos.json',token:''},(()=>{try{return JSON.parse(localStorage.getItem(CK))||{}}catch(e){return{}}})());
+let C=Object.assign({repo:'78susc/datosprivados',path:'gastos-londres/datos.json',token:''},(()=>{try{return JSON.parse(localStorage.getItem(CK))||{}}catch(e){return{}}})());
 let timer,busy=false,again=false;
 function storeLocal(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 const pack=s=>({rate:s.rate,start:s.start,end:s.end,names:s.names,bud:s.bud,ex:s.ex||[],del:s.del||[],upd:s.upd||0});
